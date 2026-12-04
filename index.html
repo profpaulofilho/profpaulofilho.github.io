@@ -655,6 +655,39 @@
     .lb-prev{ left: calc(50% - 54px); } .lb-next{ right: calc(50% - 54px); }
   }
 
+  /* ================= NOVO: cenários didáticos ================= */
+  .sub-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin: 56px 0 18px; }
+  .sub-head h3{ font-family:'Space Grotesk',sans-serif; font-size:1.35rem; font-weight:600; margin:0; }
+  .sub-head span{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); }
+  .scenarios{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .scenario{ border:1px solid var(--line-strong); background: rgba(11,24,48,.55); display:flex; flex-direction:column; }
+  .scenario:hover{ border-color: var(--amber-dim); }
+  .sc-fig{ margin:0; background:#fff; cursor: zoom-in; position:relative; overflow:hidden; border-bottom:1px solid var(--line); padding: 0; display:block; width:100%; border-left:0; border-right:0; border-top:0; }
+  .sc-fig img{ width:100%; height:230px; object-fit:contain; display:block; padding:10px; transition: transform .5s ease; }
+  .sc-fig:hover img{ transform: scale(1.04); }
+  .sc-num{ position:absolute; top:10px; left:10px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; background:var(--bg); color:var(--amber); padding:3px 7px; }
+  .sc-body{ padding: 16px 18px 18px; flex:1; display:flex; flex-direction:column; }
+  .sc-title{ font-family:'Space Grotesk',sans-serif; font-size:1.05rem; font-weight:600; margin:0 0 8px; }
+  .sc-desc{ color:var(--paper-dim); font-size:.84rem; line-height:1.55; margin:0 0 12px; }
+  .sc-skills{ list-style:none; margin:0 0 14px; padding:0; }
+  .sc-skills li{ font-size:.8rem; color:var(--paper); line-height:1.5; padding:3px 0 3px 16px; position:relative; }
+  .sc-skills li::before{ content:"›"; position:absolute; left:2px; color:var(--teal); }
+  .sc-eq{ margin-top:auto; font-family:'IBM Plex Mono',monospace; font-size:.66rem; letter-spacing:.05em; text-transform:uppercase; color:var(--paper-dim); border-top:1px dashed var(--line); padding-top:10px; line-height:1.6; }
+  .sc-eq b{ color:var(--amber); font-weight:500; }
+  .edu-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-top: 18px; }
+  .edu-box{ border:1px solid var(--line-strong); padding: 20px 22px; }
+  .edu-box h4{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin:0 0 14px; font-weight:500; }
+  .eq-table{ width:100%; border-collapse:collapse; }
+  .eq-table td{ padding:7px 0; border-bottom:1px solid var(--line); font-size:.82rem; vertical-align:top; }
+  .eq-table tr:last-child td{ border-bottom:none; }
+  .eq-table td.q{ font-family:'IBM Plex Mono',monospace; color:var(--amber); width:38px; font-size:.78rem; }
+  .eq-table td.a{ color:var(--paper-dim); font-size:.78rem; text-align:right; padding-left:12px; }
+  .aud-list{ list-style:none; margin:0 0 20px; padding:0; }
+  .aud-list li{ font-size:.86rem; line-height:1.5; padding:7px 0; border-bottom:1px solid var(--line); }
+  .aud-list li:last-child{ border-bottom:none; }
+  @media (max-width: 960px){ .scenarios{ grid-template-columns: 1fr 1fr; } .edu-grid{ grid-template-columns:1fr; } }
+  @media (max-width: 620px){ .scenarios{ grid-template-columns: 1fr; } .sc-fig img{ height: 260px; } }
+
   @keyframes rise{
     from{ opacity: 0; transform: translateY(14px); }
     to{ opacity: 1; transform: translateY(0); }
@@ -718,6 +751,11 @@
     .stat-lbl, .gallery-caption, .hl span{ color:#555 !important; }
     .showcase, .hl{ border-color:#999 !important; break-inside: avoid; }
     .hl b{ color:#000 !important; }
+    .scenario, .edu-box{ border-color:#999 !important; background:none !important; break-inside: avoid; }
+    .sc-title, .sub-head h3{ color:#000 !important; }
+    .sc-desc, .sc-eq, .eq-table td.a, .sub-head span{ color:#444 !important; }
+    .sc-skills li, .eq-table td, .aud-list li{ color:#1a1a1a !important; }
+    .sc-fig img{ height:180px !important; }
     .gallery-main img{ height: 300px !important; }
 
     * { animation: none !important; opacity: 1 !important; transform: none !important; }
@@ -1019,6 +1057,104 @@
           <tr><td class="k">Investimento</td><td class="v">~R$ 14.000 em equipamentos</td></tr>
         </table>
       </div>
+    </div>
+  </div>
+
+  <div class="sub-head">
+    <h3>O que o kit permite ensinar</h3>
+    <span>6 cenários práticos · clique no diagrama para ampliar</span>
+  </div>
+  <div class="scenarios">
+        <article class="scenario reveal">
+          <button class="sc-fig" data-full="img/kit/cenarios/cabeamento.jpg" data-caption="Cenário 01 — Cabeamento Estruturado" aria-label="Ampliar diagrama: Cabeamento Estruturado">
+            <img src="img/kit/cenarios/cabeamento-thumb.jpg" alt="Diagrama do cenário Cabeamento Estruturado" loading="lazy">
+            <span class="sc-num">CENÁRIO 01</span>
+          </button>
+          <div class="sc-body">
+            <h4 class="sc-title">Cabeamento Estruturado</h4>
+            <p class="sc-desc">Do rack à tomada do usuário: o aluno monta o canal completo, entendendo a diferença entre link permanente e canal.</p>
+            <ul class="sc-skills"><li>Crimpagem e certificação de cabos CAT6</li><li>Montagem e organização de patch panel e rack</li><li>Identificação, documentação e testes de enlace</li></ul>
+            <div class="sc-eq"><b>No kit:</b> Rack 12U · patch panel · 24 patch cords CAT6 · switch</div>
+          </div>
+        </article>
+        <article class="scenario reveal">
+          <button class="sc-fig" data-full="img/kit/cenarios/instalacao-redes.jpg" data-caption="Cenário 02 — Instalação e Configuração de Redes" aria-label="Ampliar diagrama: Instalação e Configuração de Redes">
+            <img src="img/kit/cenarios/instalacao-redes-thumb.jpg" alt="Diagrama do cenário Instalação e Configuração de Redes" loading="lazy">
+            <span class="sc-num">CENÁRIO 02</span>
+          </button>
+          <div class="sc-body">
+            <h4 class="sc-title">Instalação e Configuração de Redes</h4>
+            <p class="sc-desc">Uma rede de pequena empresa completa, com estações cabeadas, Wi-Fi para notebooks e celulares e saída para a internet.</p>
+            <ul class="sc-skills"><li>Endereçamento IP e sub-redes</li><li>Configuração de roteador, switch e ponto de acesso</li><li>Diagnóstico de conectividade e resolução de problemas</li></ul>
+            <div class="sc-eq"><b>No kit:</b> MikroTik · switches · modem 5G · estações</div>
+          </div>
+        </article>
+        <article class="scenario reveal">
+          <button class="sc-fig" data-full="img/kit/cenarios/roteamento-voip.jpg" data-caption="Cenário 03 — Roteamento, Comutação e VoIP" aria-label="Ampliar diagrama: Roteamento, Comutação e VoIP">
+            <img src="img/kit/cenarios/roteamento-voip-thumb.jpg" alt="Diagrama do cenário Roteamento, Comutação e VoIP" loading="lazy">
+            <span class="sc-num">CENÁRIO 03</span>
+          </button>
+          <div class="sc-body">
+            <h4 class="sc-title">Roteamento, Comutação e VoIP</h4>
+            <p class="sc-desc">Duas filiais interligadas por enlace WAN, cada uma segmentada em VLANs (Admin, Finanças, Operações) com telefonia IP.</p>
+            <ul class="sc-skills"><li>VLANs, trunk, STP, VTP e LACP</li><li>Roteamento estático e dinâmico (OSPF, BGP)</li><li>QoS e telefonia IP com SIP e URA</li></ul>
+            <div class="sc-eq"><b>No kit:</b> 2 RB MikroTik · switch gerenciável · 2 telefones IP</div>
+          </div>
+        </article>
+        <article class="scenario reveal">
+          <button class="sc-fig" data-full="img/kit/cenarios/servidores.jpg" data-caption="Cenário 04 — Administração de Servidores" aria-label="Ampliar diagrama: Administração de Servidores">
+            <img src="img/kit/cenarios/servidores-thumb.jpg" alt="Diagrama do cenário Administração de Servidores" loading="lazy">
+            <span class="sc-num">CENÁRIO 04</span>
+          </button>
+          <div class="sc-body">
+            <h4 class="sc-title">Administração de Servidores</h4>
+            <p class="sc-desc">Ambiente corporativo com servidor Windows e servidor Linux oferecendo os serviços do dia a dia de uma empresa.</p>
+            <ul class="sc-skills"><li>Active Directory, usuários, grupos e políticas</li><li>DHCP, DNS, compartilhamento (Samba) e impressão</li><li>Banco de dados, FTP e certificados digitais</li></ul>
+            <div class="sc-eq"><b>No kit:</b> 2 estações/servidores Windows e Linux · switch</div>
+          </div>
+        </article>
+        <article class="scenario reveal">
+          <button class="sc-fig" data-full="img/kit/cenarios/wireless.jpg" data-caption="Cenário 05 — Redes Wireless" aria-label="Ampliar diagrama: Redes Wireless">
+            <img src="img/kit/cenarios/wireless-thumb.jpg" alt="Diagrama do cenário Redes Wireless" loading="lazy">
+            <span class="sc-num">CENÁRIO 05</span>
+          </button>
+          <div class="sc-body">
+            <h4 class="sc-title">Redes Wireless</h4>
+            <p class="sc-desc">Cobertura sem fio com um ponto central e repetidores, com áreas de sobreposição para estudo de roaming e interferência.</p>
+            <ul class="sc-skills"><li>Planejamento de cobertura e canais</li><li>Repetidores, mesh e roaming entre APs</li><li>Wi-Fi corporativo com autenticação e hotspot</li></ul>
+            <div class="sc-eq"><b>No kit:</b> MikroTik · ponto de acesso · câmeras IP wireless</div>
+          </div>
+        </article>
+        <article class="scenario reveal">
+          <button class="sc-fig" data-full="img/kit/cenarios/seguranca.jpg" data-caption="Cenário 06 — Segurança de Redes e Pentest" aria-label="Ampliar diagrama: Segurança de Redes e Pentest">
+            <img src="img/kit/cenarios/seguranca-thumb.jpg" alt="Diagrama do cenário Segurança de Redes e Pentest" loading="lazy">
+            <span class="sc-num">CENÁRIO 06</span>
+          </button>
+          <div class="sc-body">
+            <h4 class="sc-title">Segurança de Redes e Pentest</h4>
+            <p class="sc-desc">Rede segmentada (ADM e Vendas) com servidores Web, AD/DHCP e SharePoint atrás de um firewall, sob ataque externo simulado.</p>
+            <ul class="sc-skills"><li>Firewall, NAT, proxy e regras de filtragem</li><li>VPN para cliente externo e segmentação</li><li>Pentest controlado, detecção e resposta</li></ul>
+            <div class="sc-eq"><b>No kit:</b> Appliance firewall · controlador RFID · CFTV IP</div>
+          </div>
+        </article>
+  </div>
+
+  <div class="edu-grid">
+    <div class="edu-box reveal">
+      <h4>/// Equipamentos previstos no projeto</h4>
+      <table class="eq-table"><tr><td class="q">2×</td><td>RB MikroTik</td><td class="a">Roteamento e simulação de WAN</td></tr><tr><td class="q">1×</td><td>Switch gerenciável</td><td class="a">VLANs, STP, LACP</td></tr><tr><td class="q">2×</td><td>Switches 5 portas Gigabit</td><td class="a">Segmentação local</td></tr><tr><td class="q">1×</td><td>Appliance firewall</td><td class="a">Firewall, NAT, proxy, hotspot</td></tr><tr><td class="q">2×</td><td>Telefones IP</td><td class="a">VoIP e SIP</td></tr><tr><td class="q">2×</td><td>Estações / servidores</td><td class="a">AD, DHCP, DNS, Samba</td></tr><tr><td class="q">1×</td><td>Raspberry Pi</td><td class="a">Scripts, IoT, automação</td></tr><tr><td class="q">2×</td><td>Câmeras IP wireless</td><td class="a">CFTV e monitoramento</td></tr><tr><td class="q">1×</td><td>Controlador RFID/biométrico</td><td class="a">Segurança física</td></tr><tr><td class="q">2×</td><td>Conversores fibra–ethernet</td><td class="a">Meios ópticos</td></tr><tr><td class="q">1×</td><td>Modem 5G com antena</td><td class="a">Conectividade própria</td></tr><tr><td class="q">1×</td><td>Nobreak 1200VA</td><td class="a">Continuidade elétrica</td></tr></table>
+    </div>
+    <div class="edu-box reveal">
+      <h4>/// Recursos didáticos</h4>
+      <div style="margin-bottom:20px;"><span class="tag">Simulação de rede corporativa</span><span class="tag">Projetos integradores por turma</span><span class="tag">Infraestrutura real</span><span class="tag">OSPF e BGP</span><span class="tag">VLANs, QoS, STP, VTP</span><span class="tag">Wi-Fi corporativo</span><span class="tag">VoIP com URA</span><span class="tag">Firewall e pentest</span><span class="tag">Serviços Windows/Linux</span></div>
+      <h4>/// Público-alvo</h4>
+      <ul class="aud-list">
+        <li>Alunos de cursos técnicos em Redes, Informática e Suporte</li>
+        <li>Instrutores itinerantes do SENAI no interior</li>
+        <li>Técnicos de TI de prefeituras e pequenas empresas locais</li>
+        <li>Profissionais em requalificação para a área de redes</li>
+      </ul>
+      <p class="sc-desc" style="margin:0;">Leva tecnologia real e cenários do setor produtivo a cidades sem laboratório completo, com mobilidade e autonomia, inclusive de conectividade e energia.</p>
     </div>
   </div>
 </div>
@@ -1415,7 +1551,7 @@
 </div>
 
 <a class="to-top" id="toTop" href="#topo" aria-label="Voltar ao topo">↑</a>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria do Kit Móvel de Redes">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria ampliada">
   <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar">✕</button>
   <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
   <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
@@ -1466,36 +1602,38 @@
   }
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
-  // galeria + lightbox
+  // galeria + lightbox (fotos e cenários)
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+  var scen = Array.prototype.slice.call(document.querySelectorAll('.sc-fig'));
   var img = document.getElementById('galleryImg'), cap = document.getElementById('galleryCaption');
   var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
-  var idx = 0, n = thumbs.length;
-  function pad(i){ return ('0' + (i + 1)).slice(-2) + '/' + ('0' + n).slice(-2); }
+  var idx = 0, n = thumbs.length, list = thumbs, li = 0, opener = null;
+  function pad(i, tot){ return ('0' + (i + 1)).slice(-2) + '/' + ('0' + tot).slice(-2); }
   function show(i){
     idx = (i + n) % n; var t = thumbs[idx];
     thumbs.forEach(function(x){ x.classList.toggle('active', x === t); });
     img.style.opacity = 0;
     setTimeout(function(){ img.src = t.dataset.full; img.alt = t.dataset.caption; img.style.opacity = 1; }, 150);
-    cap.innerHTML = '<b>' + pad(idx) + '</b> · ' + t.dataset.caption;
-    if (lb.classList.contains('open')) fillLb();
+    cap.innerHTML = '<b>' + pad(idx, n) + '</b> · ' + t.dataset.caption;
   }
-  function fillLb(){ var t = thumbs[idx]; lbImg.src = t.dataset.full; lbImg.alt = t.dataset.caption; lbCap.textContent = pad(idx) + ' · ' + t.dataset.caption; }
-  function openLb(){ fillLb(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); }
-  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; document.getElementById('galleryMain').focus(); }
+  function fillLb(){ var t = list[li]; lbImg.src = t.dataset.full; lbImg.alt = t.dataset.caption; lbCap.textContent = pad(li, list.length) + ' · ' + t.dataset.caption; }
+  function step(d){ li = (li + d + list.length) % list.length; if (list === thumbs) show(li); fillLb(); }
+  function openLb(arr, i, from){ list = arr; li = i; opener = from; fillLb(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); }
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); }
   thumbs.forEach(function(t, i){ t.addEventListener('click', function(){ show(i); }); });
+  scen.forEach(function(b, i){ b.addEventListener('click', function(){ openLb(scen, i, b); }); });
   var main = document.getElementById('galleryMain');
-  main.addEventListener('click', openLb);
-  main.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLb(); } });
+  main.addEventListener('click', function(){ openLb(thumbs, idx, main); });
+  main.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLb(thumbs, idx, main); } });
   document.getElementById('lbClose').addEventListener('click', closeLb);
-  document.getElementById('lbPrev').addEventListener('click', function(){ show(idx - 1); });
-  document.getElementById('lbNext').addEventListener('click', function(){ show(idx + 1); });
+  document.getElementById('lbPrev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ step(1); });
   lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
   addEventListener('keydown', function(e){
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLb();
-    if (e.key === 'ArrowLeft') show(idx - 1);
-    if (e.key === 'ArrowRight') show(idx + 1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
   });
   // pré-carrega as fotos grandes
   thumbs.forEach(function(t){ var i = new Image(); i.src = t.dataset.full; });
