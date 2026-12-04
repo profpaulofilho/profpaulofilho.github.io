@@ -688,6 +688,34 @@
   @media (max-width: 960px){ .scenarios{ grid-template-columns: 1fr 1fr; } .edu-grid{ grid-template-columns:1fr; } }
   @media (max-width: 620px){ .scenarios{ grid-template-columns: 1fr; } .sc-fig img{ height: 260px; } }
 
+  /* ================= NOVO: cards de associação ================= */
+  .cred-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; align-items: stretch; }
+  .cred-row .credential-card{ margin-top:0; max-width:none; }
+  .apd-card{
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(135deg, rgba(0,229,255,.07), rgba(11,24,48,.2) 55%), rgba(11,24,48,.55);
+    padding: 18px 22px; display: flex; align-items: center; gap: 18px;
+    transition: border-color .2s ease, transform .2s ease;
+    text-decoration: none; color: var(--paper);
+  }
+  .apd-card:hover{ border-color: #3FD8E8; transform: translateY(-2px); }
+  .apd-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background: linear-gradient(180deg,#0E5A9C,#F0C419); }
+  .apd-avatar{ position: relative; flex-shrink: 0; width: 84px; height: 84px; }
+  .apd-avatar img{ width: 84px; height: 84px; border-radius: 50%; display:block; border: 2px solid #3FD8E8; background:#fff; }
+  .apd-avatar .on{ position:absolute; right:2px; bottom:4px; width:16px; height:16px; border-radius:50%; background:#00E5FF; border:3px solid var(--bg); }
+  .apd-info{ min-width: 0; }
+  .apd-info .k{ font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:4px; }
+  .apd-name{ font-family:'Space Grotesk',sans-serif; font-size:1.05rem; font-weight:700; color:var(--paper); letter-spacing:.04em; }
+  .apd-name small{ display:block; font-family:'IBM Plex Sans',sans-serif; font-weight:400; font-size:.74rem; letter-spacing:0; color:var(--paper-dim); margin-top:2px; line-height:1.4; }
+  .apd-badge{ display:inline-flex; align-items:center; gap:6px; margin:8px 8px 8px 0; font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:#3FD8E8; border:1px solid rgba(63,216,232,.45); padding:3px 9px; }
+  .apd-badge i{ width:7px; height:7px; border-radius:50%; background:#00E5FF; }
+  .apd-loc{ font-family:'IBM Plex Mono',monospace; font-size:.7rem; color:var(--paper); letter-spacing:.04em; }
+  .apd-loc span{ color:var(--amber); margin:0 4px; }
+  .apd-info a{ display:inline-block; margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--teal); text-decoration:none; border-bottom:1px solid var(--teal); }
+  .apd-info a:hover{ color:var(--amber); border-color:var(--amber); }
+  @media (max-width: 820px){ .cred-row{ grid-template-columns: 1fr; } }
+
   @keyframes rise{
     from{ opacity: 0; transform: translateY(14px); }
     to{ opacity: 1; transform: translateY(0); }
@@ -751,6 +779,10 @@
     .stat-lbl, .gallery-caption, .hl span{ color:#555 !important; }
     .showcase, .hl{ border-color:#999 !important; break-inside: avoid; }
     .hl b{ color:#000 !important; }
+    .apd-card{ border-color:#999 !important; background:none !important; }
+    .apd-name, .apd-loc{ color:#000 !important; }
+    .apd-name small, .apd-info .k{ color:#555 !important; }
+    .apd-badge{ color:#333 !important; border-color:#999 !important; }
     .scenario, .edu-box{ border-color:#999 !important; background:none !important; break-inside: avoid; }
     .sc-title, .sub-head h3{ color:#000 !important; }
     .sc-desc, .sc-eq, .eq-table td.a, .sub-head span{ color:#444 !important; }
@@ -1514,13 +1546,29 @@
       <span class="chip"><b>Italiano ·</b> Nível básico</span>
     </div>
 
-    <div class="credential-card">
-      <img src="idciber-qrcode.png" alt="QR Code de validação da credencial IDCiber">
-      <div class="credential-info">
-        <span class="k">Credencial verificável</span>
-        <div class="title">Instituto de Defesa Cibernética</div>
-        <a href="https://membros.idciber.org/validate/3efa20e33aad8c5103978afd6897d8673f5bec30a410ca6383b5333fc5187640" target="_blank" rel="noopener">Validar credencial →</a>
+    <div class="cred-row">
+      <div class="credential-card">
+        <img src="idciber-qrcode.png" alt="QR Code de validação da credencial IDCiber">
+        <div class="credential-info">
+          <span class="k">Credencial verificável</span>
+          <div class="title">Instituto de Defesa Cibernética</div>
+          <a href="https://membros.idciber.org/validate/3efa20e33aad8c5103978afd6897d8673f5bec30a410ca6383b5333fc5187640" target="_blank" rel="noopener">Validar credencial →</a>
+        </div>
       </div>
+
+      <a class="apd-card" href="https://apdados.org/membros/brasil" target="_blank" rel="noopener" aria-label="Ver Paulo Filho na lista de membros da APDADOS">
+        <div class="apd-avatar">
+          <img src="img/apdados-paulo.png" alt="Foto de Paulo Filho no diretório de membros da APDADOS" loading="lazy">
+          <span class="on"></span>
+        </div>
+        <div class="apd-info">
+          <span class="k">Diretório oficial de membros</span>
+          <div class="apd-name">APDADOS<small>Associação Nacional dos Profissionais de Privacidade de Dados</small></div>
+          <span class="apd-badge"><i></i>Membro · Paulo Filho</span>
+          <div class="apd-loc">Brasil<span>›</span>Bahia<span>›</span>Salvador</div>
+          <span class="apd-info-link" style="display:inline-block;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--teal);border-bottom:1px solid var(--teal);">Ver no diretório →</span>
+        </div>
+      </a>
     </div>
   </div>
 
