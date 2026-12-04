@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paulo da Silva Filho — Ficha Técnica</title>
+<meta name="description" content="Paulo da Silva Filho — Especialista de TI no SENAI Bahia. Redes, cibersegurança, IA e educação tecnológica. Conheça o Kit Móvel de Infraestrutura de Redes.">
+<meta property="og:title" content="Paulo da Silva Filho — Ficha Técnica">
+<meta property="og:image" content="https://profpaulofilho.github.io/img/kit/kit-aberto-monitores.jpg">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -481,6 +485,176 @@
   }
   .footer a{ color: var(--paper-dim); }
 
+  /* ================= NOVO: navegação fixa ================= */
+  html{ scroll-behavior: smooth; }
+  section[id], .section-block[id]{ scroll-margin-top: 84px; }
+  .progress{
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--amber), var(--teal));
+    z-index: 40; transition: width 0.1s linear;
+  }
+  .topnav{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 28px;
+    background: rgba(11,24,48,0.72);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease, background .3s ease;
+  }
+  .topnav.scrolled{ border-bottom-color: var(--line); background: rgba(11,24,48,0.92); }
+  .brand{
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em;
+    color: var(--paper); text-decoration: none; display: flex; align-items: center; gap: 10px;
+    white-space: nowrap;
+  }
+  .brand .dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(95,167,158,.6); animation: pulse 2.4s infinite; }
+  .nav-links{ display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a{
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--paper-dim); text-decoration: none; padding: 8px 10px; border-radius: var(--radius);
+    transition: color .2s ease, background .2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color: var(--amber); background: rgba(229,161,58,.08); }
+  .topnav .action-buttons{ position: static; }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(95,167,158,.55); }
+    70%{ box-shadow: 0 0 0 8px rgba(95,167,158,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(95,167,158,0); }
+  }
+
+  /* ================= NOVO: hero ================= */
+  .hero{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; margin-bottom: 8px; }
+  .hero-photo{
+    position: relative; display: block; text-decoration: none;
+    background: #fff; border: 1px solid var(--line-strong); padding: 14px 14px 0;
+    opacity: 0; animation: rise .9s ease .35s forwards;
+  }
+  .hero-photo img{ width: 100%; height: auto; display: block; aspect-ratio: 1/1; object-fit: cover; object-position: center 12%; }
+  .hero-photo figcaption{
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: #3A5273; padding: 10px 2px 12px; display: flex; justify-content: space-between; gap: 8px;
+  }
+  .hero-photo figcaption b{ color: #10203D; font-weight: 600; }
+  .hero-photo::after{
+    content: "FIG. 01"; position: absolute; top: -10px; right: 14px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .14em;
+    background: var(--amber); color: var(--bg); padding: 3px 8px;
+  }
+  .hero-cta{ display: flex; flex-wrap: wrap; gap: 12px; margin: -12px 0 40px; opacity: 0; animation: rise .8s ease .28s forwards; }
+  .btn{
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    padding: 12px 18px; text-decoration: none; border: 1px solid var(--amber); color: var(--bg); background: var(--amber);
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn.ghost{ background: transparent; color: var(--paper); border-color: var(--line-strong); }
+  .btn.ghost:hover{ border-color: var(--teal); color: var(--teal); }
+
+  /* ================= NOVO: números ================= */
+  .stats{
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line-strong); margin: 0 0 88px;
+    background: rgba(11,24,48,.55);
+  }
+  .stat{ padding: 22px 22px 20px; border-right: 1px solid var(--line); }
+  .stat:last-child{ border-right: none; }
+  .stat-num{ font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.6rem); color: var(--amber); line-height: 1; }
+  .stat-lbl{ font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--paper-dim); margin-top: 10px; line-height: 1.5; }
+
+  /* ================= NOVO: vitrine do Kit ================= */
+  .showcase{
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(180deg, rgba(229,161,58,.05), rgba(233,238,246,0) 40%);
+  }
+  .showcase-body{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; padding: 28px 24px 26px; }
+  .gallery-main{
+    position: relative; background: #fff; border: 1px solid var(--line-strong);
+    cursor: zoom-in; overflow: hidden; margin: 0;
+  }
+  .gallery-main img{ width: 100%; height: 520px; object-fit: contain; display: block; transition: opacity .25s ease, transform .6s ease; }
+  .gallery-main:hover img{ transform: scale(1.02); }
+  .gallery-main .zoom-hint{
+    position: absolute; bottom: 12px; right: 12px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    background: rgba(16,32,61,.85); color: var(--paper); padding: 5px 9px;
+  }
+  .gallery-caption{
+    font-family: 'IBM Plex Mono', monospace; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--paper-dim); margin: 10px 0 12px; min-height: 1.2em;
+  }
+  .gallery-caption b{ color: var(--amber); font-weight: 500; }
+  .thumbs{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .thumb{
+    background: #fff; border: 1px solid var(--line); padding: 0; cursor: pointer;
+    aspect-ratio: 1; overflow: hidden; opacity: .55; transition: opacity .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb:hover{ opacity: .9; transform: translateY(-2px); }
+  .thumb.active{ opacity: 1; border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+  .highlights{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+  .hl{ border: 1px solid var(--line); padding: 12px 14px; }
+  .hl b{ display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; color: var(--paper); }
+  .hl span{ font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--paper-dim); }
+
+  /* lightbox */
+  .lightbox{
+    position: fixed; inset: 0; z-index: 60; display: none;
+    background: rgba(6,14,28,.94); align-items: center; justify-content: center; padding: 40px 70px;
+  }
+  .lightbox.open{ display: flex; }
+  .lightbox img{ max-width: 100%; max-height: 82vh; background: #F4F6F9; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .lightbox figure{ margin: 0; text-align: center; }
+  .lightbox figcaption{ font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; color: var(--paper-dim); margin-top: 14px; }
+  .lb-btn{
+    position: absolute; background: transparent; border: 1px solid var(--line-strong); color: var(--paper);
+    width: 44px; height: 44px; font-size: 20px; cursor: pointer; transition: border-color .2s, color .2s;
+  }
+  .lb-btn:hover{ border-color: var(--amber); color: var(--amber); }
+  .lb-close{ top: 20px; right: 20px; }
+  .lb-prev{ left: 14px; top: 50%; transform: translateY(-50%); }
+  .lb-next{ right: 14px; top: 50%; transform: translateY(-50%); }
+
+  /* ================= NOVO: revelar ao rolar + hover ================= */
+  .js .module, .js .tl-entry, .js .reveal{
+    animation: none; opacity: 0; transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .js .module.in, .js .tl-entry.in, .js .reveal.in{ opacity: 1; transform: none; }
+  .module:hover{ border-color: var(--amber-dim); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .book-card, .contact-link, .media-card{ transition: border-color .2s ease, transform .2s ease; }
+  .book-card:hover{ border-color: var(--amber-dim); transform: translateY(-3px); }
+  .media-card:hover{ transform: translateY(-3px); }
+
+  .to-top{
+    position: fixed; bottom: 24px; right: 24px; z-index: 25;
+    width: 42px; height: 42px; border: 1px solid var(--line-strong); background: var(--bg-panel); color: var(--paper);
+    display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease, border-color .2s ease, color .2s ease;
+  }
+  .to-top.show{ opacity: 1; pointer-events: auto; }
+  .to-top:hover{ border-color: var(--amber); color: var(--amber); }
+
+  @media (max-width: 960px){
+    .nav-links{ display: none; }
+    .hero{ grid-template-columns: 1fr; gap: 32px; }
+    .hero-photo{ max-width: 420px; }
+    .showcase-body{ grid-template-columns: 1fr; }
+    .gallery-main img{ height: 420px; }
+  }
+  @media (max-width: 720px){
+    .topnav{ padding: 10px 16px; }
+    .stats{ grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2){ border-right: none; }
+    .stat:nth-child(-n+2){ border-bottom: 1px solid var(--line); }
+    .gallery-main img{ height: 340px; }
+    .highlights{ grid-template-columns: 1fr 1fr; }
+    .lightbox{ padding: 60px 12px; }
+    .lb-prev, .lb-next{ top: auto; bottom: 14px; transform: none; }
+    .lb-prev{ left: calc(50% - 54px); } .lb-next{ right: calc(50% - 54px); }
+  }
+
   @keyframes rise{
     from{ opacity: 0; transform: translateY(14px); }
     to{ opacity: 1; transform: translateY(0); }
@@ -536,7 +710,15 @@
 
   /* --- print stylesheet (PDF / paper output) --- */
   @media print {
-    .action-buttons, .reg-mark, #github-modules, #media-section { display: none !important; }
+    .action-buttons, .reg-mark, #github-modules, #media-section, .topnav, .progress, .to-top, .lightbox, .thumbs, .hero-cta, .zoom-hint, .hero-photo { display: none !important; }
+    .hero{ display:block !important; }
+    .stats{ border-color:#999 !important; background:none !important; margin-bottom:32px !important; }
+    .stat{ border-color:#ccc !important; }
+    .stat-num{ color:#000 !important; }
+    .stat-lbl, .gallery-caption, .hl span{ color:#555 !important; }
+    .showcase, .hl{ border-color:#999 !important; break-inside: avoid; }
+    .hl b{ color:#000 !important; }
+    .gallery-main img{ height: 300px !important; }
 
     * { animation: none !important; opacity: 1 !important; transform: none !important; }
 
@@ -617,7 +799,18 @@
 <div class="reg-mark bl"></div>
 <div class="reg-mark br"></div>
 
-<div class="action-buttons">
+<div class="progress" id="progress"></div>
+<nav class="topnav" id="topnav" aria-label="Navegação principal">
+  <a class="brand" href="#topo"><span class="dot"></span>PAULO DA SILVA FILHO</a>
+  <ul class="nav-links">
+    <li><a href="#kit">Kit de Redes</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#publicacoes">Publicações</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="action-buttons">
   <button class="print-btn" onclick="window.print()" aria-label="Imprimir ou salvar como PDF">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -635,23 +828,45 @@
     Currículo PDF
   </a>
 </div>
+</nav>
 
-<div class="wrap">
+<div class="wrap" id="topo">
 
-  <div class="eyebrow">Ficha Técnica · Perfil Profissional</div>
-  <h1>Paulo da Silva Filho</h1>
-  <p class="role-line">
-    <strong>Especialista de TI</strong> na GEP – Gerência de Educação Profissional do SENAI DR BA — Cibersegurança, Redes, Cloud, IA e Educação Tecnológica.
-    Mais de 26 anos de experiência unindo gestão técnica, infraestrutura e docência profissional.
-    Membro do Comitê Técnico Nacional de TI do SENAI, do Instituto de Defesa Cibernética (IDCiber)
-    e da APDADOS. Fundador da PSF Editora e Consultoria Tecnológica.
-  </p>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Ficha Técnica · Perfil Profissional</div>
+      <h1>Paulo da Silva Filho</h1>
+      <p class="role-line">
+        <strong>Especialista de TI</strong> na GEP – Gerência de Educação Profissional do SENAI DR BA — Cibersegurança, Redes, Cloud, IA e Educação Tecnológica.
+        Mais de 26 anos de experiência unindo gestão técnica, infraestrutura e docência profissional.
+        Membro do Comitê Técnico Nacional de TI do SENAI, do Instituto de Defesa Cibernética (IDCiber)
+        e da APDADOS. Fundador da PSF Editora e Consultoria Tecnológica.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="#kit">Conheça o Kit Móvel de Redes →</a>
+        <a class="btn ghost" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
+    <a class="hero-photo" href="#kit" aria-label="Ir para o Kit Móvel de Redes">
+      <figure style="margin:0">
+        <img src="img/kit/kit-aberto-monitores.jpg" alt="Kit Móvel de Infraestrutura de Redes aberto, com dois monitores articulados ligados e as estações de trabalho expostas" width="896" height="1200">
+        <figcaption><b>Kit Móvel de Redes</b><span>Protótipo real · 2026</span></figcaption>
+      </figure>
+    </a>
+  </div>
 
   <div class="meta-strip">
     <div class="meta-item">LOCAL<b>Salvador, BA — Brasil</b></div>
     <div class="meta-item">EXPERIÊNCIA<b>26+ anos em TI</b></div>
     <div class="meta-item">COMITÊ<b>Comitê Nacional de TI — SENAI</b></div>
     <div class="meta-item">IDIOMAS<b>Português · Inglês · Italiano</b></div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="stat-num" data-count="26" data-suffix="+">26+</div><div class="stat-lbl">anos de experiência em TI</div></div>
+    <div class="stat"><div class="stat-num" data-count="1000" data-prefix="" data-suffix="+">1.000+</div><div class="stat-lbl">estações de trabalho modernizadas</div></div>
+    <div class="stat"><div class="stat-num" data-count="24">24</div><div class="stat-lbl">sistemas em produção</div></div>
+    <div class="stat"><div class="stat-num" data-count="80" data-prefix="−" data-suffix="%">−80%</div><div class="stat-lbl">no tempo de atendimento com o GCN</div></div>
   </div>
 
   <!-- MÓDULOS (4 FRENTES) -->
@@ -760,36 +975,58 @@
     </div>
   </div>
 
-<!-- PROJETOS INSTITUCIONAIS -->
-<div class="section-block">
-  <div class="section-label">/// Projetos Institucionais — SENAI Bahia</div>
-  <div class="modules">
+<!-- KIT MÓVEL DE REDES — VITRINE -->
+<div class="section-block" id="kit">
+  <div class="section-label">/// Em destaque — Kit Móvel de Infraestrutura de Redes</div>
+  <p class="section-intro">Um laboratório de TI inteiro dentro de um flight case: leva a prática de redes, servidores e cibersegurança a unidades do SENAI Bahia que não têm laboratório fixo, principalmente no interior do estado.</p>
 
-    <div class="module">
-      <div class="module-head">
-        <span class="module-code">KIT MÓVEL DE INFRAESTRUTURA DE REDES</span>
-        <span class="module-status exp">EM MONTAGEM</span>
+  <div class="showcase reveal">
+    <div class="module-head">
+      <span class="module-code">PROJETO INSTITUCIONAL · SENAI BAHIA</span>
+      <span class="module-status exp">EM FINALIZAÇÃO</span>
+    </div>
+    <div class="showcase-body">
+      <div>
+        <figure class="gallery-main" id="galleryMain" tabindex="0" role="button" aria-label="Ampliar foto">
+          <img id="galleryImg" src="img/kit/kit-aberto-monitores.jpg" alt="Kit aberto com os dois monitores articulados ligados">
+          <span class="zoom-hint">⤢ Ampliar</span>
+        </figure>
+        <div class="gallery-caption" id="galleryCaption"><b>01/04</b> · Kit aberto, monitores articulados em operação</div>
+        <div class="thumbs" role="tablist" aria-label="Fotos do Kit">
+          <button class="thumb active" data-full="img/kit/kit-aberto-monitores.jpg" data-caption="Kit aberto, monitores articulados em operação" aria-label="Foto 1: kit aberto"><img src="img/kit/kit-aberto-monitores-thumb.jpg" alt="" loading="lazy"></button>
+          <button class="thumb" data-full="img/kit/kit-fechado.jpg" data-caption="Kit fechado, pronto para transporte sobre rodízios" aria-label="Foto 2: kit fechado"><img src="img/kit/kit-fechado-thumb.jpg" alt="" loading="lazy"></button>
+          <button class="thumb" data-full="img/kit/kit-estacoes.jpg" data-caption="Duas estações de trabalho: placas-mãe expostas, teclados e mouses embutidos na espuma" aria-label="Foto 3: estações de trabalho"><img src="img/kit/kit-estacoes-thumb.jpg" alt="" loading="lazy"></button>
+          <button class="thumb" data-full="img/kit/kit-pistao-detalhe.jpg" data-caption="Detalhe: pistão a gás da tampa e placa-mãe montada em acrílico" aria-label="Foto 4: detalhe do pistão"><img src="img/kit/kit-pistao-detalhe-thumb.jpg" alt="" loading="lazy"></button>
+        </div>
       </div>
-      <div class="module-body">
-        <div>
-          <h2 class="module-title">Kit Móvel de Infraestrutura de Redes e Serviços Integrados</h2>
-          <p class="module-purpose">
-            Laboratório portátil de TI em formato flight case (110×60×60cm), com rack 12U,
-            estações de trabalho, roteador MikroTik e kit de cabeamento estruturado.
-            Projetado para levar formação técnica prática a unidades do SENAI Bahia sem
-            infraestrutura de laboratório fixo, especialmente no interior do estado.
-          </p>
-          <img src="kit-redes-preview.png" alt="Renderização conceitual do Kit Móvel de Redes" style="width:100%; max-width:280px; border:1px solid var(--line-strong); display:block; margin-top:16px;">
-          <p style="font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--paper-dim); margin-top:8px; text-transform:uppercase; letter-spacing:0.06em;">Renderização conceitual — fotos reais em breve</p>
+      <div>
+        <h2 class="module-title">Kit Móvel de Infraestrutura de Redes e Serviços Integrados</h2>
+        <p class="module-purpose">
+          Laboratório portátil em formato flight case, com rack 12U, duas estações de trabalho
+          com placas-mãe expostas em chassi de acrílico, monitores articulados, roteador MikroTik
+          e kit de cabeamento estruturado. Abre, liga e vira bancada de aula em minutos.
+        </p>
+        <div class="highlights">
+          <div class="hl"><b>110×60×60</b><span>cm · flight case</span></div>
+          <div class="hl"><b>12U</b><span>rack interno</span></div>
+          <div class="hl"><b>2</b><span>estações de trabalho</span></div>
+          <div class="hl"><b>até 75%</b><span>mais econômico que lab fixo</span></div>
         </div>
         <table class="spec-table">
-          <tr><td class="k">Status</td><td class="v">Protótipo em fase de montagem — rack interno instalado, faltam switches, firewall e demais ativos de rede</td></tr>
-          <tr><td class="k">Estrutura</td><td class="v">Rack 12U, 2 estações de trabalho (placas-mãe expostas em chassi de acrílico), gaveta de ferramentas</td></tr>
+          <tr><td class="k">Status</td><td class="v">Estrutura montada por fábrica de kits — estações, monitores e rack instalados; em fase final de acabamento e identificação</td></tr>
+          <tr><td class="k">Estrutura</td><td class="v">Rack 12U, 2 estações de trabalho, tampa com pistões a gás, porta com visor em acrílico, gaveta de ferramentas e rodízios</td></tr>
           <tr><td class="k">Cursos atendidos</td><td class="v"><span class="tag">Redes de Computadores</span><span class="tag">Cabeamento Estruturado</span><span class="tag">Segurança da Informação</span><span class="tag">MikroTik/MTCNA</span><span class="tag">Servidores Windows/Linux</span></td></tr>
-          <tr><td class="k">Investimento</td><td class="v">~R$ 14.000 em equipamentos — até 75% mais econômico que um laboratório fixo equivalente</td></tr>
+          <tr><td class="k">Investimento</td><td class="v">~R$ 14.000 em equipamentos</td></tr>
         </table>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- PROJETOS INSTITUCIONAIS -->
+<div class="section-block" id="projetos">
+  <div class="section-label">/// Projetos Institucionais — SENAI Bahia</div>
+  <div class="modules">
 
     <div class="module">
       <div class="module-head">
@@ -915,7 +1152,7 @@
 </div>
 
   <!-- EXPERIÊNCIA PROFISSIONAL -->
-  <div class="section-block">
+  <div class="section-block" id="experiencia">
     <div class="section-label">/// Experiência Profissional</div>
     <div class="timeline">
 
@@ -980,7 +1217,7 @@
   </div>
 
   <!-- FORMAÇÃO & CERTIFICAÇÕES -->
-  <div class="section-block">
+  <div class="section-block" id="formacao">
     <div class="section-label">/// Formação &amp; Certificações</div>
     <div class="two-col">
       <div>
@@ -1018,7 +1255,7 @@
   </div>
 
   <!-- LIVROS & PUBLICAÇÕES -->
-  <div class="section-block">
+  <div class="section-block" id="publicacoes">
     <div class="section-label">/// Livros &amp; Publicações</div>
     <div class="books" style="margin-bottom:36px;">
       <div class="book-card">
@@ -1152,7 +1389,7 @@
   </div>
 
   <!-- CONTATO -->
-  <div class="section-block" style="margin-bottom:56px;">
+  <div class="section-block" id="contato" style="margin-bottom:56px;">
     <div class="section-label">/// Contato</div>
     <div class="contact-row">
       <a class="contact-link" href="curriculo.pdf" download="Paulo-da-Silva-Filho-Curriculo.pdf">
@@ -1176,6 +1413,94 @@
   </div>
 
 </div>
+
+<a class="to-top" id="toTop" href="#topo" aria-label="Voltar ao topo">↑</a>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria do Kit Móvel de Redes">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // revelar ao rolar
+  var els = document.querySelectorAll('.module, .tl-entry, .reveal');
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); if(e.target.classList.contains('stats')) countUp(); } });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  // contadores
+  var counted = false;
+  function countUp(){
+    if (counted) return; counted = true;
+    document.querySelectorAll('.stat-num[data-count]').forEach(function(el){
+      var end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = null, dur = 1400;
+      function step(ts){
+        if(!t0) t0 = ts; var p = Math.min((ts - t0)/dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = pre + v.toLocaleString('pt-BR') + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // nav: sombra, barra de progresso, link ativo, voltar ao topo
+  var nav = document.getElementById('topnav'), bar = document.getElementById('progress'), top = document.getElementById('toTop');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 10);
+    top.classList.toggle('show', y > 700);
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    var cur = -1;
+    sections.forEach(function(sec, i){ if (sec && sec.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === cur); });
+  }
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // galeria + lightbox
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+  var img = document.getElementById('galleryImg'), cap = document.getElementById('galleryCaption');
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  var idx = 0, n = thumbs.length;
+  function pad(i){ return ('0' + (i + 1)).slice(-2) + '/' + ('0' + n).slice(-2); }
+  function show(i){
+    idx = (i + n) % n; var t = thumbs[idx];
+    thumbs.forEach(function(x){ x.classList.toggle('active', x === t); });
+    img.style.opacity = 0;
+    setTimeout(function(){ img.src = t.dataset.full; img.alt = t.dataset.caption; img.style.opacity = 1; }, 150);
+    cap.innerHTML = '<b>' + pad(idx) + '</b> · ' + t.dataset.caption;
+    if (lb.classList.contains('open')) fillLb();
+  }
+  function fillLb(){ var t = thumbs[idx]; lbImg.src = t.dataset.full; lbImg.alt = t.dataset.caption; lbCap.textContent = pad(idx) + ' · ' + t.dataset.caption; }
+  function openLb(){ fillLb(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); }
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; document.getElementById('galleryMain').focus(); }
+  thumbs.forEach(function(t, i){ t.addEventListener('click', function(){ show(i); }); });
+  var main = document.getElementById('galleryMain');
+  main.addEventListener('click', openLb);
+  main.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLb(); } });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(){ show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ show(idx + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  // pré-carrega as fotos grandes
+  thumbs.forEach(function(t){ var i = new Image(); i.src = t.dataset.full; });
+})();
+</script>
 
 <script>
 fetch('https://rbqaspkaytbplgrplelf.supabase.co/rest/v1/rpc/increment_link_click', {
