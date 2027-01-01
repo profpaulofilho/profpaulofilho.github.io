@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogos e aplicações</title>
+<meta name="description" content="Todos os jogos infantis e as aplicações de Paulo da Silva Filho em uma página: ver, comprar e abrir.">
+<meta property="og:title" content="Jogos e aplicações de Paulo da Silva Filho">
+<meta property="og:description" content="Jogos infantis em português e italiano e o laboratório InfraSim Lab, com todos os links.">
+<meta property="og:image" content="https://totoco.profpaulofilho.workers.dev/capas/bosque-link.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#3b2216;--ceu:#8fd3fb;--papel:#fff;--sol:#ffd84a;--mato:#2f7d32;--linha:#3b2216}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ceu);color:var(--tinta);font:500 17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,.b,.copia{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:30px}h3{font-size:21px}p{margin:0}
+.faixa{padding:36px max(16px,calc((100vw - 1160px)/2))}
+header p{max-width:60ch;margin-top:8px}
+#busca{display:block;width:100%;max-width:460px;min-height:48px;margin-top:20px;padding:8px 16px;font:inherit;color:inherit;background:#fff;border:3px solid var(--linha);border-radius:14px}
+#nada{margin-top:14px;font-weight:700}
+.faixa.bosque{background:#c9ecb4}.faixa.app{background:#ffe9a8}
+.topo{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.topo p{flex-basis:100%;order:3}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.item{display:flex;flex-direction:column;background:var(--papel);border:3px solid var(--linha);border-radius:18px;overflow:hidden}
+.item img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid var(--linha)}
+.item>div{display:flex;flex-direction:column;gap:8px;padding:14px;flex:1}
+.item p{flex:1;font-size:16px}
+.linha{display:flex;gap:8px;flex-wrap:wrap}
+.b,.copia{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;font-size:17px;color:var(--tinta);background:#fff;border:3px solid var(--linha);border-radius:12px;text-decoration:none;cursor:pointer;flex:1 1 auto}
+.b.v{background:var(--sol)}.topo .b{flex:0 1 auto}
+.b:hover,.copia:hover{background:#fff3c4}
+.copia{border-style:dashed;border-width:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #1457c9;outline-offset:2px}
+footer{background:var(--tinta);color:#fff;font-size:16px}footer a{color:#ffe08a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="faixa">
+  <h1>Jogos e aplicações</h1>
+  <p>Jogos com história para crianças pequenas, em português e italiano, e um laboratório para aprender TI. Cada jogo custa R$ 5,00 no Brasil e € 5,00 na Itália.</p>
+  <input id="busca" type="search" placeholder="Procurar: letras, pular, xilofone..." aria-label="Procurar um jogo ou aplicação">
+  <p id="nada" role="status" hidden>Nada encontrado com essa palavra.</p>
+</header>
+<main id="lista"></main>
+<footer class="faixa">
+  <p>© 2027 Paulo da Silva Filho. Todos os direitos reservados. <a href="../aplicacoes.html">Outras aplicações e projetos</a></p>
+</footer>
+<script>
+{
+// Para acrescentar um item, copie uma linha e troque os textos e os links.
+// nome, descrição, capa, br: página de compra no Brasil, it: na Itália, abrir: para quem já comprou
+const LOJA = 'https://totoco.profpaulofilho.workers.dev';
+const comprar = n => ({ br: `${LOJA}/comprar/${n}?l=pt`, it: `${LOJA}/comprar/${n}?l=it`, abrir: `${LOJA}/${n}/`, capa: `capas/${n}.webp` });
+const GRUPOS = [
+  { titulo: 'As Aventuras de TOTÔCO', texto: 'Quatro jogos de correr, pular e descobrir, a partir de 2 anos.', classe: '', ver: [LOJA, 'Abrir a loja'], itens: [
+    { nome: 'As Aventuras de TOTÔCO', texto: 'O alfabeto e os números com os bichinhos do Brasil.', ...comprar(1), br: 'https://profpaulofilho.hotmart.host/as-aventuras-de-totoco-439e4cf0-b401-4f30-abac-4f42282ebb1d', it: 'https://pay.hotmart.com/A109303714I?off=b2z4ksun' },
+    { nome: 'TOTÔCO 2: Um dia na casa da vovó', texto: 'Sílabas, comidinhas, pipa e bolinha de gude. Só em português.', ...comprar(2), it: '' },
+    { nome: 'TOTÔCO 3: O Xilofone Mágico', texto: 'Bolinhas, letras, números e canções.', ...comprar(3) },
+    { nome: 'TOTÔCO 4: A Bolinha das Estrelas', texto: 'Planetas, bichos da África, harpa e números até 20.', ...comprar(4) }
+  ] },
+  { titulo: 'Turma do Bosque Pitanga', texto: 'Seis jogos com história, voz, música e sons de bichos, de 2 a 6 anos. Cada um é vendido separado.', classe: 'bosque', ver: [`${LOJA}/bosque?l=pt`, 'Ver os 6 jogos'], itens: [
+    { nome: 'Tuca e as Cores Perdidas', texto: '16 desenhos para colorir.', ...comprar(5) },
+    { nome: 'Camilo e as Letras de Tinta', texto: 'Letras de A a Z e números de 1 a 10.', ...comprar(6) },
+    { nome: 'Nina e o Álbum Embaralhado', texto: '12 quebra-cabeças de 4 a 12 peças.', ...comprar(7) },
+    { nome: 'Bento, o Construtor de Formas', texto: '12 construções com formas e cores.', ...comprar(8) },
+    { nome: 'Filó e os Bichos Escondidos', texto: '12 fases com sons de bichos.', ...comprar(9) },
+    { nome: 'Pipo e os Números Saltitantes', texto: '6 fases de pular e contar até 20.', ...comprar(10) }
+  ] },
+  { titulo: 'Aplicações', texto: 'Para jovens e adultos que querem aprender na prática.', classe: 'app', itens: [
+    { nome: 'InfraSim Lab', texto: 'Laboratório de redes, cibersegurança, suporte e desenvolvimento, com 121 atividades. Há 3 grátis em cada área.', capa: 'capas/infrasim.webp', br: 'https://infrasim-lab.pages.dev/comprar', abrir: 'https://infrasim-lab.pages.dev', rotulo: 'Abrir o laboratório' }
+  ] }
+];
+const cartao = i => `<article class="item"><img src="${i.capa}" alt="" width="640" height="360" loading="lazy"><div><h3>${i.nome}</h3><p>${i.texto}</p>
+<div class="linha"><a class="b v" href="${i.br}" aria-label="Comprar no Brasil: ${i.nome}">Brasil R$ 5</a>${i.it ? `<a class="b v" href="${i.it}" aria-label="Comprar na Itália: ${i.nome}">Itália € 5</a>` : ''}</div>
+<div class="linha"><a class="b" href="${i.abrir}" aria-label="${i.rotulo || 'Já comprei, abrir'}: ${i.nome}">${i.rotulo || 'Já comprei'}</a><button class="copia" data-l="${i.br}" aria-label="Copiar o link de ${i.nome}">Copiar link</button></div></div></article>`;
+const lista = document.getElementById('lista'), busca = document.getElementById('busca');
+lista.innerHTML = GRUPOS.map(g => `<section class="faixa ${g.classe}"><div class="topo"><h2>${g.titulo}</h2>${g.ver ? `<a class="b" href="${g.ver[0]}">${g.ver[1]}</a>` : ''}<p>${g.texto}</p></div><div class="grade">${g.itens.map(cartao).join('')}</div></section>`).join('');
+const limpo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+busca.oninput = () => {
+  const q = limpo(busca.value.trim()); let algum = false;
+  for (const s of lista.children) {
+    let tem = false; const grupo = limpo(s.querySelector('h2').textContent).includes(q);
+    for (const a of s.querySelectorAll('.item')) { a.hidden = !(grupo || limpo(a.querySelector('h3').textContent + ' ' + a.querySelector('p').textContent).includes(q)); tem ||= !a.hidden; }
+    s.hidden = !tem; algum ||= tem;
+  }
+  document.getElementById('nada').hidden = algum;
+};
+lista.onclick = async e => {
+  const b = e.target.closest('.copia'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.l); b.textContent = 'Copiado!'; } catch { b.textContent = 'Não copiou'; }
+  setTimeout(() => b.textContent = 'Copiar link', 1800);
+};
+}
+</script>
+</body>
+</html>
